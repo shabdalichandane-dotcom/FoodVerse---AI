@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#103d2d">
+
+    <meta name="description" content="FoodVerse AI - Your intelligent food recognition, nutrition and recipe assistant.">
+
+    <title>FoodVerse AI | Discover Food Smarter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="logo-icon">✳</span>
+        FoodVerse <span class="gold">AI</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#analyzer">Food Analyzer</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#assistant">AI Assistant</a>
+    </nav>
+
+    <a href="#analyzer" class="nav-button">Explore AI ↗</a>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            ✨ YOUR INTELLIGENT FOOD COMPANION
+        </div>
+
+        <h1>
+            Discover Food.<br>
+            Understand <span>Better.</span>
+        </h1>
+
+        <p>
+            Explore what's on your plate with artificial intelligence.
+            Recognize food, understand nutrition and discover exciting recipes
+            with your personal food assistant.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#analyzer" class="primary-btn">
+                Analyze Your Food →
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Explore Features
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>AI</strong>
+                <small>Food Recognition</small>
+            </div>
+
+            <div>
+                <strong>360°</strong>
+                <small>Food Insights</small>
+            </div>
+
+            <div>
+                <strong>Smart</strong>
+                <small>Recipe Discovery</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="food-orbit orbit-one"></div>
+        <div class="food-orbit orbit-two"></div>
+
+        <div class="hero-food">
+            🥗
+        </div>
+
+        <div class="floating-card floating-one">
+            <span>🔍</span>
+            <div>
+                <strong>Smart Recognition</strong>
+                <small>AI-powered food insights</small>
+            </div>
+        </div>
+
+        <div class="floating-card floating-two">
+            <span>🥑</span>
+            <div>
+                <strong>Nutrition Insights</strong>
+                <small>Understand your food</small>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features-section section" id="features">
+
+    <div class="section-heading">
+        <span class="eyebrow">EXPLORE FOODVERSE</span>
+        <h2>Everything Food, <span>Intelligently.</span></h2>
+        <p>
+            One platform to recognize, understand, explore
+            and discover food.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <a href="#analyzer" class="feature-card">
+            <div class="feature-icon">📸</div>
+            <h3>Food Recognition</h3>
+            <p>Upload a food image and discover what is on your plate.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="#nutrition" class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Nutrition Intelligence</h3>
+            <p>Explore approximate nutrition and ingredient insights.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="#recipes" class="feature-card">
+            <div class="feature-icon">👨‍🍳</div>
+            <h3>AI Recipe Studio</h3>
+            <p>Discover creative recipes using ingredients you have.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="#assistant" class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Food AI Assistant</h3>
+            <p>Ask questions and explore food-related information.</p>
+            <span>Explore →</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD ANALYZER -->
+
+<section class="analyzer-section section" id="analyzer">
+
+    <div class="section-heading">
+        <span class="eyebrow">AI POWERED ANALYSIS</span>
+        <h2>What's on Your <span>Plate?</span></h2>
+        <p>Upload an image or describe your food to begin.</p>
+    </div>
+
+    <div class="analyzer-panel">
+
+        <div class="analyzer-left">
+
+            <div class="panel-label">01 — FOOD IMAGE</div>
+
+            <label class="upload-box" for="foodImage">
+
+                <div id="uploadText">
+                    <div class="upload-icon">📷</div>
+
+                    <h3>Drop your food image here</h3>
+
+                    <p>Or tap to browse your device</p>
+
+                    <small>JPG, PNG or WEBP · Maximum 5 MB</small>
+                </div>
+
+                <img
+                    id="imagePreview"
+                    class="hidden"
+                    alt="Selected food preview"
+                >
+
+                <input
+                    type="file"
+                    id="foodImage"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+            </label>
+
+            <button type="button" id="removeImage" class="remove-btn">
+                Remove selected image
+            </button>
+
+        </div>
+
+
+        <div class="analyzer-right">
+
+            <div class="panel-label">02 — TELL US MORE</div>
+
+            <label for="question">What would you like to know?</label>
+
+            <textarea
+                id="question"
+                rows="4"
+                placeholder="Identify this dish, list its visible ingredients, estimate its nutrition..."
+            ></textarea>
+
+            <label for="diet">Your dietary preference</label>
+
+            <select id="diet">
+                <option value="No preference">No preference</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Eggetarian">Eggetarian</option>
+                <option value="Jain Vegetarian">Jain vegetarian</option>
+            </select>
+
+            <button id="analyzeBtn" class="primary-btn full-btn">
+                ✨ Analyze My Food
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANALYSIS OUTPUT -->
+
+    <div class="analysis-output">
+
+        <div class="output-heading">
+            <div>
+                <span class="eyebrow">YOUR PERSONAL REPORT</span>
+                <h3>AI Analysis Results</h3>
+            </div>
+
+            <span class="ai-label">✦ AI INSIGHTS</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <div>🍽️</div>
+            <h3>Your food story starts here.</h3>
+            <p>Upload an image or ask a question to see your analysis.</p>
+        </div>
+
+        <div id="loadingState" class="loading-state hidden">
+            <div class="spinner"></div>
+            <p>FoodVerse AI is thinking...</p>
+        </div>
+
+        <div id="errorState" class="error-state hidden"></div>
+
+        <div id="resultContent" class="result-content hidden">
+
+            <div class="result-title">
+                <span>🍃</span>
+                <h3>Your Food Report</h3>
+            </div>
+
+            <div id="answerText"></div>
+
+            <button id="copyResult" class="secondary-btn" type="button">
+                Copy Analysis
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NUTRITION SECTION -->
+
+<section class="nutrition-section section" id="nutrition">
+
+    <div class="section-heading">
+        <span class="eyebrow">UNDERSTAND WHAT YOU EAT</span>
+        <h2>Nutrition <span>Intelligence.</span></h2>
+        <p>
+            Explore estimated nutritional information
+            from your food analysis.
+        </p>
+    </div>
+
+    <div class="nutrition-panel">
+
+        <div class="nutrition-intro">
+            <div class="nutrition-icon">🥑</div>
+            <h3>Your Food Nutrition Dashboard</h3>
+            <p>
+                Nutrition information will appear here
+                when available from your AI analysis.
+            </p>
+        </div>
+
+        <div class="nutrition-grid">
+
+            <div class="nutrition-card">
+                <span>🔥</span>
+                <small>Calories</small>
+                <strong id="caloriesValue">--</strong>
+                <small>kcal / serving</small>
+            </div>
+
+            <div class="nutrition-card">
+                <span>💪</span>
+                <small>Protein</small>
+                <strong id="proteinValue">--</strong>
+                <small>grams</small>
+            </div>
+
+            <div class="nutrition-card">
+                <span>🌾</span>
+                <small>Carbohydrates</small>
+                <strong id="carbsValue">--</strong>
+                <small>grams</small>
+            </div>
+
+            <div class="nutrition-card">
+                <span>🥜</span>
+                <small>Fat</small>
+                <strong id="fatValue">--</strong>
+                <small>grams</small>
+            </div>
+
+        </div>
+
+        <p class="nutrition-note">
+            These values are estimates, not laboratory measurements.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- RECIPE STUDIO -->
+
+<section class="recipe-section section" id="recipes">
+
+    <div class="section-heading">
+        <span class="eyebrow">LET AI INSPIRE YOUR KITCHEN</span>
+        <h2>AI Recipe <span>Studio.</span></h2>
+        <p>
+            Turn your available ingredients into exciting food ideas.
+        </p>
+    </div>
+
+    <div class="recipe-panel">
+
+        <div class="recipe-illustration">
+            <div>👩‍🍳</div>
+            <h3>What can we cook today?</h3>
+            <p>
+                Tell FoodVerse what ingredients you have
+                and get creative recipe suggestions.
+            </p>
+        </div>
+
+        <div class="recipe-form">
+
+            <label for="ingredients">Available ingredients</label>
+
+            <textarea
+                id="ingredients"
+                rows="4"
+                placeholder="Example: Potato, tomato, onion, paneer..."
+            ></textarea>
+
+            <label for="recipeDiet">Recipe preference</label>
+
+            <select id="recipeDiet">
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Eggetarian">Eggetarian</option>
+                <option value="Jain Vegetarian">Jain Vegetarian</option>
+            </select>
+
+            <label for="recipeType">Meal type</label>
+
+            <select id="recipeType">
+                <option value="Any meal">Any meal</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snack">Snack</option>
+            </select>
+
+            <button id="generateRecipe" class="primary-btn full-btn">
+                ✨ Generate My Recipe
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="recipeResult" class="recipe-result hidden"></div>
+
+</section>
+
+
+<!-- FOOD AI ASSISTANT -->
+
+<section class="assistant-section section" id="assistant">
+
+    <div class="section-heading">
+        <span class="eyebrow">YOUR FOOD COMPANION</span>
+        <h2>Meet Your Food <span>AI Assistant.</span></h2>
+        <p>Have a food question? Let's explore it together.</p>
+    </div>
+
+    <div class="chat-panel">
+
+        <div class="chat-header">
+            <div class="chat-avatar">🍃</div>
+
+            <div>
+                <h3>FoodVerse Assistant</h3>
+                <small>AI-powered food companion</small>
+            </div>
+
+            <span class="online-indicator">● Ready</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="chat-bubble bot-message">
+                Hello! I'm your FoodVerse assistant.
+                Ask me about food, ingredients, recipes
+                or nutrition.
+            </div>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask something about food..."
+            >
+
+            <button id="sendChat" type="button">
+                Send ↗
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SAVED ITEMS -->
+
+<section class="saved-section section" id="saved">
+
+    <div class="section-heading">
+        <span class="eyebrow">YOUR FOOD COLLECTION</span>
+        <h2>Your Saved <span>Discoveries.</span></h2>
+        <p>Keep your favourite recipes and food ideas together.</p>
+    </div>
+
+    <div id="savedItems" class="saved-panel">
+        <div class="saved-empty">
+            <div>📖</div>
+            <h3>Your collection is waiting.</h3>
+            <p>Save recipes you love and find them here.</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about-section section" id="about">
+
+    <div class="about-content">
+        <span class="eyebrow">ABOUT FOODVERSE AI</span>
+
+        <h2>Where Food Meets <span>Artificial Intelligence.</span></h2>
+
+        <p>
+            FoodVerse AI brings food recognition, nutritional
+            insights, recipe discovery and conversational AI
+            together in one intelligent experience.
+        </p>
+    </div>
+
+    <div class="about-symbol">🌿</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div>
+            <a href="#" class="logo">
+                ✳ FoodVerse <span class="gold">AI</span>
+            </a>
+
+            <p>
+                Discover food. Understand better.
+                Explore smarter.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#recipes">Recipes</a>
+            <a href="#about">About</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FoodVerse AI. All rights reserved.</p>
+        <p>Made with intelligence and creativity 🌿</p>
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
